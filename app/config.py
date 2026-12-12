@@ -13,6 +13,12 @@ def _database_uri() -> str:
     """
     url = os.getenv("DATABASE_URL")
     if url:
+        # Managed hosts (Neon, Render, Supabase) hand out plain postgresql:// URLs.
+        # Pin the psycopg v3 driver so SQLAlchemy does not look for psycopg2.
+        if url.startswith("postgresql://"):
+            url = url.replace("postgresql://", "postgresql+psycopg://", 1)
+        elif url.startswith("postgres://"):
+            url = url.replace("postgres://", "postgresql+psycopg://", 1)
         return url
     user = quote_plus(os.getenv("DB_USER", "oculus_user"))
     password = quote_plus(os.getenv("DB_PASSWORD", ""))

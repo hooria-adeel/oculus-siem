@@ -1,0 +1,17 @@
+# Never ship these to Vercel.
+.git
+.vercel
+.venv
+**/.venv
+**/__pycache__
+**/*.pyc
+**/.pytest_cache
+.env
+.env.*
+.coverage
+tests
+docs
+.github
+scripts
+*.md
+pytest.ini

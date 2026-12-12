@@ -6,8 +6,5 @@
       "memory": 1024,
       "excludeFiles": "{tests/**,.venv/**,.env,.env.*,docs/**,.github/**,scripts/**,**/.pytest_cache/**,**/__pycache__/**,**/*.pyc,.coverage,pytest.ini,*.md}"
     }
-  },
-  "rewrites": [
-    { "source": "/(.*)", "destination": "/index.py" }
-  ]
+  }
 }
